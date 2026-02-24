@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>CS50B Week 7 Example 1: Basic JavaScript</title>
+        <!-- include meta viewport element -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- load the bootstrap stylesheet from CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        <!-- load the fontawesome stylesheet from CDN -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css">
+        <!-- add your own custom css last so your rules override default bootstrap rules -->
+        <style>
+          body { padding: 30px; }
+        </style>
+    </head>
+    <body>
+			<h1>JavaScript Basics</h1>
+
+      <h2 id="element1">A heading</h2>
+
+      <h3 id="element2"><i class="far fa-thumbs-up" id="icon1"></i> Another heading</h2>
+
+      <div class="form-group">
+        <label for="element3">Guess</label>
+        <input id="element3" type="text" placeholder="enter a number">
+        <button id="element4" class="btn btn-primary">Go</button>
+      </div>
+		
+      <!-- 1. load the bundled bootstrap JavaScript library from CDN -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+		  <!-- 2. your own custom script using JavaScript is best placed 
+              AFTER the other JavaScript files we load -->
+		  <script>
+        //  1-line comment in js
+
+        /*
+          multi line comment 
+          in js just like css!
+        */
+
+        // values and variables (named container in the browser's memory)
+        let x = 10;
+        let y = 15;
+        let z = x + y; // other math operators include: - subtract * multiply / divide
+        let myNumber = x * y;
+        let myNumber_2 = x / y;
+
+        // output into the developer tool javascript console to see values
+        console.log( myNumber );
+
+        // declare a named block of code using function
+        function myCommand() {
+          // inside the curlies is the block of code that is now known as myCommand()
+
+          document.getElementById('element1').style.color = "orange";
+          document.getElementById("element2").style.color = "purple";
+          document.getElementById("element3").style.color = "green";
+
+          // switching classes on the fontawesome icon element id=icon1
+          document.getElementById('icon1').classList.remove('fa-thumbs-up');
+          document.getElementById('icon1').classList.add('fa-thumbs-down');
+        }
+
+        // myCommand();
+        
+        // associate the function myCommand with the user click event on the button element4
+        document.getElementById('element4').addEventListener('click', myCommand);
+        
+		  </script>
+    </body>
+</html>
